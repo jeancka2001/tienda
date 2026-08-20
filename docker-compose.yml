@@ -1,0 +1,13 @@
+services:
+  tienda-frontend:
+    image: djmarret1992/tienda-frontend:latest
+    restart: always
+    container_name: tienda-frontend
+    networks:
+      - tickets-prod
+    ports:
+      - 3003:80
+
+networks:
+  tickets-prod:
+    external: true

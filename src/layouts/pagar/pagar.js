@@ -103,7 +103,7 @@ function Pagar() {
         var token = dataCliente().token
         console.log(host)
         console.log(token)
-        if (value.length === 10 || value.length === 13) {
+        if (value.length >5 || value.length == 13) {
             setLoading(true)
             setestacedula(value)
             try {
@@ -113,6 +113,7 @@ function Pagar() {
                         'Content-Type': 'application/json'
                     }
                 })//buscar cliente
+                console.log(data)
                 if (data.success) {
                     setEstadoBusqueda(true);
                     setResultaBusqueda(data.msg);
