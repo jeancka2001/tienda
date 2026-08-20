@@ -15,7 +15,7 @@ import { dataCliente, dataClienteGet, dataClienteId, dataTiendaCedula } from '..
 import { Fecha } from '../../function/util/usuario';
 import { blue } from '@mui/material/colors';
 import { GeneraTicket } from 'function/util/genereTicket';
-import { UtimoTicket } from 'function/util/global';
+import { UtimoTicket, url } from 'function/util/global';
 import Swal from 'sweetalert2'
 import { ValidarExistencia } from 'function/util/Query';
 import useAuth from 'hook/useAuth';
@@ -107,7 +107,7 @@ function Pagar() {
             setLoading(true)
             setestacedula(value)
             try {
-                const { data } = await axios.post('https://rec.netbot.ec/v1/api/cliente', { cedula: value, host, token }, {
+                const { data } = await axios.post(`${url}/api/cliente`, { cedula: value, host, token }, {
                     headers: {
                         'Authorization': 'Basic YWRtaW46YWRtaW4=',
                         'Content-Type': 'application/json'
@@ -153,7 +153,7 @@ function Pagar() {
             if (id !== -1) {
                 setBloqueoTotal(true)
 
-                const { data } = await axios.post('https://rec.netbot.ec/v1/api/factura', { idfactura, host, token }, {
+                const { data } = await axios.post(`${url}/api/factura`, { idfactura, host, token }, {
                     headers: {
                         'Authorization': 'Basic YWRtaW46YWRtaW4=',
                         'Content-Type': 'application/json'
@@ -164,7 +164,7 @@ function Pagar() {
                 setBloqueoPagar(false)
                 setselectIdfactura(data.idfactura)
             } else {
-                const { data } = await axios.post('https://rec.netbot.ec/v1/api/factura', { idfactura, host, token }, {
+                const { data } = await axios.post(`${url}/api/factura`, { idfactura, host, token }, {
                     headers: {
                         'Authorization': 'Basic YWRtaW46YWRtaW4=',
                         'Content-Type': 'application/json'
@@ -248,7 +248,7 @@ function Pagar() {
                     "telefono": dataClienteId(selectIdfactura).telefono,
                     "movil": dataClienteId(selectIdfactura).movil,
                 }
-                const { data } = await axios.post('https://rec.netbot.ec/v1/api/pagar', info, {
+                const { data } = await axios.post(`${url}/api/pagar`, info, {
                     headers: {
                         'Authorization': 'Basic YWRtaW46YWRtaW4=',
                         'Content-Type': 'application/json'

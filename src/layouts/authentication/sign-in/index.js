@@ -22,6 +22,7 @@ import bgImage from "assets/images/bg-sign-in-basic.jpeg";
 import useAuth from "hook/useAuth";
 import axios from "axios";
 import { CircularProgress } from "@mui/material";
+import { url } from "function/util/global";
 
 function Basic() {
   const [rememberMe, setRememberMe] = useState(false);
@@ -48,7 +49,7 @@ function Basic() {
     if (user.username !== '' || user.password !== '') {
       setLoading(true);
       try {
-        const { data } = await axios.post('https://rec.netbot.ec/v1/api/login_tienda', user, {
+        const { data } = await axios.post(`${url}/api/login_tienda`, user, {
           headers: {
             'Content-Type': 'application/json',
             'Authorization': `Basic YWRtaW46YWRtaW4=`
